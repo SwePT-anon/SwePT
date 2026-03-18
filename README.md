@@ -1,30 +1,6 @@
 # SwePT: a Swedish Processability Theory Minimal Pair Dataset
 
-SwePT is a minimal pair dataset created for the purpose of evaluating the development of grammatical knowledge in LLMs, specifically with respect to the stages of grammar acquisition as theorized in Processability Theory [^1]. SwePT consists of nine separate datasets containing 8442 minimal pairs in total, targeting Swedish syntactic and morphological structures that represent four stages of the Swedish Processability Theory developmental hierarchy. This repository contains the minimal pair dataset [SwePT](https://github.com/stellson/SwePT/tree/main/SwePT) as well as the [scripts](https://github.com/stellson/SwePT/tree/main/generate_pairs) used to identify the grammatical structures and create the minimal pairs. 
-
-## Repository Content
-
-- [SwePT](https://github.com/stellson/SwePT/tree/main/SwePT)
-    - [ATTR.csv](https://github.com/stellson/SwePT/blob/main/SwePT/ATTR.csv)
-    - [INQ.csv](https://github.com/stellson/SwePT/blob/main/SwePT/INQ.csv)
-    - [INV.csv](https://github.com/stellson/SwePT/blob/main/SwePT/INV.csv)
-    - [NEGV.csv](https://github.com/stellson/SwePT/blob/main/SwePT/NEGV.csv)
-    - [PLUR.csv](https://github.com/stellson/SwePT/blob/main/SwePT/PLUR.csv)
-    - [PRED_a.csv](https://github.com/stellson/SwePT/blob/main/SwePT/PRED_a.csv)
-    - [PRED_b.csv](https://github.com/stellson/SwePT/blob/main/SwePT/PRED_b.csv)
-    - [SVO.csv](https://github.com/stellson/SwePT/blob/main/SwePT/SVO.csv)
-    - [TENSE.csv](https://github.com/stellson/SwePT/blob/main/SwePT/TENSE.csv)
- - [generate_pairs](https://github.com/stellson/SwePT/tree/main/generate_pairs)
-    - [generate_minimal_pairs.py](https://github.com/stellson/SwePT/blob/main/generate_pairs/generate_minimal_pairs.py)
-    - [parse_conllu_attr.py](https://github.com/stellson/SwePT/blob/main/generate_pairs/parse_conllu_attr.py)
-    - [parse_conllu_inq.py](https://github.com/stellson/SwePT/blob/main/generate_pairs/parse_conllu_inq.py)
-    - [parse_conllu_inv.py](https://github.com/stellson/SwePT/blob/main/generate_pairs/parse_conllu_inv.py)
-    - [parse_conllu_negv.py](https://github.com/stellson/SwePT/blob/main/generate_pairs/parse_conllu_negv.py)
-    - [parse_conllu_plur.py](https://github.com/stellson/SwePT/blob/main/generate_pairs/parse_conllu_plur.py)
-    - [parse_conllu_pred_a.py](https://github.com/stellson/SwePT/blob/main/generate_pairs/parse_conllu_pred_a.py)
-    - [parse_conllu_pred_b.py](https://github.com/stellson/SwePT/blob/main/generate_pairs/parse_conllu_pred_b.py)
-    - [parse_conllu_svo.py](https://github.com/stellson/SwePT/blob/main/generate_pairs/parse_conllu_svo.py)
-    - [parse_conllu_tense.py](https://github.com/stellson/SwePT/blob/main/generate_pairs/parse_conllu_tense.py)
+SwePT is a minimal pair dataset created for the purpose of evaluating the development of grammatical knowledge in LLMs, specifically with respect to the stages of grammar acquisition as theorized in Processability Theory [^1]. SwePT consists of nine separate datasets containing 8442 minimal pairs in total, targeting Swedish syntactic and morphological structures that represent four stages of the Swedish Processability Theory developmental hierarchy. This repository contains the minimal pair dataset [SwePT](https://github.com/SwePT-anon/SwePT/tree/main/SwePT) as well as the [scripts](https://github.com/SwePT-anon/SwePT/tree/main/generate_pairs) used to identify the grammatical structures and create the minimal pairs. 
 
 ## Minimal Pair Data
 
@@ -59,7 +35,7 @@ The table below displays selected examples of minimal pairs (a grammatical sente
 
 ## Dataset Creation
 
-The grammatical sentences of each minimal pair were extracted from the Swedish Talbanken and LinES treebanks from Universal Dependencies corpora. The target linguistic structures were identified through a processing pipeline consisting of [nine rule-based Python scripts](https://github.com/stellson/SwePT/tree/main/generate_pairs) targeting each PT structure, respectively. The scripts were written by performing several manual iterations of systematically relaxing the heuristics and reviewing the output.
+The grammatical sentences of each minimal pair were extracted from the Swedish Talbanken and LinES treebanks from Universal Dependencies corpora. The target linguistic structures were identified through a processing pipeline consisting of [nine rule-based Python scripts](https://github.com/SwePT-anon/SwePT/tree/main/generate_pairs) targeting each PT structure, respectively. The scripts were written by performing several manual iterations of systematically relaxing the heuristics and reviewing the output.
 
 The pipeline performs three main consecutive steps: 
 1. identifying and extracting sentences containing the PT structures from the source CoNLL-U files through a dependency tree search (also used for labeling the training data),
@@ -67,9 +43,6 @@ The pipeline performs three main consecutive steps:
 3. altering the duplicates into ungrammatical sentences with respect to their target structures.
 
 To form the minimal pairs of the syntactic structures (SVO, INV, INQ and NEGV), relevant grammatical constituents and arguments were identified and had their positions switched with respect to the target structure. The alteration of the morphological structures (PLUR, TENSE, ATTR and PRED_a) was performed by converting the conjugated target structures into their neutral form (lemma). The alteration process for the PRED_b minimal pairs was performed manually in order to minimize errors, due to the small amount of extracted sentences and the complexity of the alteration task.
-
-The whole process is described in more detail in [my dissertation](https://www.diva-portal.org/smash/get/diva2:1975439/FULLTEXT01.pdf).
-
 
 [^1]: Pienemann, M. (1998). Language processing and second language development: Processability theory (Vol. 15). John Benjamins Publishing.
 [^2]: Taktasheva, E., Bazhukov, M., Koncha, K., Fenogenova, A., Artemova, E., & Mikhailov, V. (2024). Rublimp: Russian benchmark of linguistic minimal pairs. arXiv preprint arXiv:2406.19232.
